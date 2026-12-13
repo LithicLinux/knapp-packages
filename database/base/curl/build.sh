@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-debug --enable-http --enable-ftp --disable-file --disable-ipfs --disable-ldap --disable-ldaps --disable-rtsp --disable-proxy --disable-dict --disable-telnet --disable-tftp --disable-pop3 --disable-imap --disable-smtp --disable-gopher --disable-mqtt --disable-manual --disable-docs --disable-ca-native --disable-ca-search --disable-ca-search-safe --disable-versioned-symbols --disable-sspi --enable-optimize --disable-aws --with-libssh2 --with-libssh --with-ssl
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-debug --enable-http --enable-ftp --disable-file --disable-ipfs --disable-ldap --disable-ldaps --disable-rtsp --disable-proxy --disable-dict --disable-telnet --disable-tftp --disable-pop3 --disable-imap --disable-smtp --disable-gopher --disable-mqtt --disable-manual --disable-docs --disable-ca-native --disable-ca-search --disable-ca-search-safe --disable-versioned-symbols --disable-sspi --enable-optimize --disable-aws --with-libssh2 --with-libssh --with-ssl --without-libpsl
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -95,14 +95,14 @@ build_package()
 			'aws')
 				set -- "$@" --enable-aws
 				;;
+			'libpsl')
+				set -- "$@" --with-libpsl
+				;;
 			'no-zstd')
 				set -- "$@" --without-zstd
 				;;
 			'no-brotli')
 				set -- "$@" --without-brotli
-				;;
-			'no-libpsl')
-				set -- "$@" --without-libpsl
 				;;
 			'no-libgsasl')
 				set -- "$@" --without-libgsasl

@@ -30,7 +30,8 @@ build_package()
 	# Patches
 	
 	sed -i 's|CONFIG_TC=y|CONFIG_TC=n|' .config
-	
+	sed -i 's|# CONFIG_STATIC is not set|CONFIG_STATIC=y|' .config
+
 	make "-j$JOBS" "$@" || exit 1
 
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
