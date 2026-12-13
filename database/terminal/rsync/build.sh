@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --without-rrsync --without-included-popt --without-included-zlib --without-secluded-args --disable-debug --disable-profile --disable-coverage --disable-openat2 --enable-md2man --disable-maintainer-mode --disable-roll-simd --disable-largefile --enable-ipv6 --disable-locale --disable-openssl --disable-md5-asm --disable-roll-asm --disable-xxhash --disable-zstd --disable-lz4 --disable-idn --disable-iconv-open --disable-iconv --disable-acl-support --disable-xattr-support --disable-year2038
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --without-rrsync --without-included-popt --without-included-zlib --without-secluded-args --disable-debug --disable-profile --disable-coverage --disable-openat2 --disable-md2man --disable-maintainer-mode --disable-roll-simd --disable-largefile --enable-ipv6 --disable-locale --disable-openssl --disable-md5-asm --disable-roll-asm --disable-xxhash --disable-zstd --disable-lz4 --disable-idn --disable-iconv-open --disable-iconv --disable-acl-support --disable-xattr-support --disable-year2038
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -37,6 +37,9 @@ build_package()
 				;;
 			'openat2')
 				set -- "$@" --enable-openat2
+				;;
+			'md2man')
+				set -- "$@" --enable-md2man
 				;;
 			'maintainer-mode')
 				set -- "$@" --enable-maintainer-mode
@@ -94,12 +97,18 @@ build_package()
 				reset_logs
 				exit 1
 				;;
-		esac	
+		esac
 		printf '%s ' "$attribute" >> "$BUILD_LOGS/build_attributes"
 	done
 
 	cd "$TARGET" || exit 1
 	./configure "$@" || exit 1
+	
+	# patches
+	
+	sed -i "563s|\"unsafe\"|'unsafe'|" rsync.1.md || exit 1
+	sed -i "708s|\"log file\"|'log file'|; 709s|\"log format\"|'log format'|" rsync.1.md || exit 1
+
 	make "-j$JOBS" || exit 1
 
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
