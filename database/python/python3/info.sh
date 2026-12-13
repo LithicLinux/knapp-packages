@@ -1,6 +1,6 @@
 # info.sh
 
-PACKAGE_NAME='build/python3'
+PACKAGE_NAME='python/python3'
 DESCRIPTION='Python is powerful language which runs anywhere, also being friendly, open and easy to learn.'
 
 TARGET='python3'
