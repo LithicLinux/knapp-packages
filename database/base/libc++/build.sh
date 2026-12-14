@@ -51,7 +51,8 @@ build_package()
 
 install_package()
 {
-	cd "$TARGET" || exit 1
+	cd "$TARGET/build" || exit 1
+	
 	if ! DESTDIR=$DESTDIR ninja install-cxx install-cxxabi install-unwind install-compiler-rt; then
 		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
 		reset_logs
