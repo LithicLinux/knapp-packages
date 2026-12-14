@@ -57,10 +57,7 @@ install_package()
 		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
 		reset_logs
 		exit 1
-	fi
-	
-	mkdir -p $DESTDIR$PREFIX/bin || exit 1
-	install -m 755 busybox $DESTDIR$PREFIX/bin/busybox || exit 1
+	fi	
 }
 
 case "$1" in
