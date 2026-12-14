@@ -38,6 +38,7 @@ build_package()
 		-DCOMPILER_RT_BUILD_MEMPROF=OFF    \
 		-DCOMPILER_RT_BUILD_ORC=OFF        \
 		-DLIBCXX_HAS_MUSL_LIBC=ON \
+		-DPython3_FIND_ABI="ANY;ANY;ANY;ANY" \
 		|| exit 1
 	cd build || exit 1
 	
