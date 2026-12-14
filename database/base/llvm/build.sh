@@ -40,6 +40,7 @@ build_package()
 		-DLLVM_ENABLE_ZSTD=OFF \
 		-DLLVM_USE_LINKER=lld \
 		-DLLVM_TARGETS_TO_BUILD=X86 \
+		-DPython3_FIND_ABI="ANY;ANY;ANY;ANY" \
 		|| exit 1
 	cd build || exit 1
 
