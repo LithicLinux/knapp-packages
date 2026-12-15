@@ -34,9 +34,19 @@ build_package()
 
 	cd "$TARGET" || exit 1
 	./configure "$@" || exit 1
-	make "-j$JOBS" || exit 1
+	make NO_RUST=1 "-j$JOBS" || exit 1
 
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
+}
+
+install_package()
+{
+	cd "$TARGET" || exit 1
+	if ! make NO_RUST=1 install DESTDIR="$DESTDIR" PREFIX="$PREFIX"; then
+		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
+		reset_logs
+		exit 1
+	fi
 }
 
 case "$1" in
