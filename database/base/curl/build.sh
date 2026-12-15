@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-debug --enable-http --enable-ftp --disable-file --disable-ipfs --disable-ldap --disable-ldaps --disable-rtsp --disable-proxy --disable-dict --disable-telnet --disable-tftp --disable-pop3 --disable-imap --disable-smtp --disable-gopher --disable-mqtt --disable-manual --disable-docs --disable-ca-native --disable-ca-search --disable-ca-search-safe --disable-versioned-symbols --disable-sspi --enable-optimize --disable-aws --with-libssh2 --with-libssh --with-ssl --without-libpsl
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-debug --enable-http --enable-ftp --disable-file --disable-ipfs --disable-ldap --disable-ldaps --disable-rtsp --disable-proxy --disable-dict --disable-telnet --disable-tftp --disable-pop3 --disable-imap --disable-smtp --disable-gopher --disable-mqtt --disable-manual --disable-docs --disable-ca-native --disable-ca-search --disable-ca-search-safe --disable-versioned-symbols --disable-sspi --disable-optimize --disable-aws --with-ssl --with-ca-bundle=/etc/ssl/certs/cacert.pem --without-libpsl --without-zlib --without-libssh2 --without-libssh --without-quiche --without-brotli --without-zstd --without-libgsasl --without-libidn2 --without-nghttp2 --without-ngtcp2 --without-nghttp3 --without-libuv
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -89,8 +89,8 @@ build_package()
 			'sspi')
 				set -- "$@" --enable-sspi
 				;;
-			'no-optimize')
-				set -- "$@" --disable-optimize
+			'optimize')
+				set -- "$@" --enable-optimize
 				;;
 			'aws')
 				set -- "$@" --enable-aws
@@ -98,44 +98,41 @@ build_package()
 			'libpsl')
 				set -- "$@" --with-libpsl
 				;;
-			'no-zstd')
-				set -- "$@" --without-zstd
+			'zlib')
+				set -- "$@" --with-zlib
 				;;
-			'no-brotli')
-				set -- "$@" --without-brotli
+			'zstd')
+				set -- "$@" --with-zstd
 				;;
-			'no-libgsasl')
-				set -- "$@" --without-libgsasl
+			'brotli')
+				set -- "$@" --with-brotli
 				;;
-			'no-libssh2')
-				set -- "$@" --without-libssh2
+			'libgsasl')
+				set -- "$@" --with-libgsasl
 				;;
-			'no-ldap')
-				set -- "$@" --without-ldap
+			'libssh2')
+				set -- "$@" --with-libssh2
 				;;
-			'no-libidn2')
-				set -- "$@" --without-libidn2
+			'libssh')
+				set -- "$@" --with-libssh
 				;;
-			'no-nghttp2')
-				set -- "$@" --without-nghttp2
+			'libidn2')
+				set -- "$@" --with-libidn2
 				;;
-			'no-ngtcp2')
-				set -- "$@" --without-ngtcp2
+			'nghttp2')
+				set -- "$@" --with-nghttp2
 				;;
-			'no-nghttp3')
-				set -- "$@" --without-nghttp3
+			'ngtcp2')
+				set -- "$@" --with-ngtcp2
 				;;
-			'no-quiche')
-				set -- "$@" --without-quiche
+			'nghttp3')
+				set -- "$@" --with-nghttp3
 				;;
-			'no-libuv')
-				set -- "$@" --without-libuv
+			'quiche')
+				set -- "$@" --with-quiche
 				;;
-			'no-libssh')
-				set -- "$@" --without-libssh
-				;;
-			'no-ssl')
-				set -- "$@" --without-ssl
+			'libuv')
+				set -- "$@" --with-libuv
 				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
