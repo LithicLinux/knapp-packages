@@ -129,7 +129,7 @@ build_package()
 	done
 
 	cd "$TARGET" || exit 1
-	./configure "$@" || exit 1
+	./Configure "$@" || exit 1
 	make "-j$JOBS" || exit 1
 
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
