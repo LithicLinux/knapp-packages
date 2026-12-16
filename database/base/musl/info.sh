@@ -7,6 +7,7 @@ TARGET='musl'
 VERSION='1.2.6'
 SOURCES="
 https://musl.libc.org/releases/musl-${VERSION}.tar.gz
+https://git.musl-libc.org/cgit/musl/snapshot/musl-${VERSION}.tar.gz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
