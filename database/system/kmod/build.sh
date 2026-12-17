@@ -54,7 +54,7 @@ build_package()
 	done
 
 	cd "$TARGET" || exit 1
-	meson setup "$@" || exit 1
+	meson setup build "$@" || exit 1
 	cd build || exit 1
 	ninja "-j$JOBS" || exit 1
 
