@@ -58,7 +58,32 @@ install_package()
 		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
 		reset_logs
 		exit 1
-	fi	
+	fi
+	
+	ln -sfv clang /usr/bin/cc
+	ln -sfv clang /usr/bin/gcc
+	ln -sfv clang++ /usr/bin/c++
+	ln -sfv clang++ /usr/bin/g++
+	ln -sfv clang-cpp /usr/bin/cpp
+
+	ln -sfv llvm-ar /usr/bin/ar
+	ln -sfv llvm-nm /usr/bin/nm
+	ln -sfv llvm-ranlib /usr/bin/ranlib
+	ln -sfv llvm-objdump /usr/bin/objdump
+	ln -sfv llvm-objcopy /usr/bin/objcopy
+	ln -sfv llvm-strip /usr/bin/strip
+	ln -sfv llvm-readelf /usr/bin/readelf
+	ln -sfv llvm-size /usr/bin/size
+	ln -sfv llvm-strings /usr/bin/strings
+	ln -sfv llvm-addr2line /usr/bin/addr2line
+	ln -sfv llvm-cxxfilt /usr/bin/c++filt
+	ln -sfv ld.lld /usr/bin/ld
+
+	d=/usr/lib64/clang/23/lib/x86_64-unknown-linux-musl
+	mkdir -p $d
+	ln -sfv /usr/lib/linux/libclang_rt.builtins-x86_64.a "$d/libclang_rt.builtins.a"
+	ln -sfv /usr/lib/linux/clang_rt.crtbegin-x86_64.o "$d/clang_rt.crtbegin.o"
+	ln -sfv /usr/lib/linux/clang_rt.crtend-x86_64.o "$d/clang_rt.crtend.o"
 }
 
 case "$1" in
