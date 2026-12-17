@@ -1,6 +1,6 @@
 # info.sh
 
-PACKAGE_NAME='base/linux-firmware'
+PACKAGE_NAME='system/linux-firmware'
 DESCRIPTION='linux-firmware is a collection of firmware files that Linux drivers load to help hardware such as Wi‑Fi adapters, Bluetooth devices, graphics cards, and audio components work.'
 
 TARGET='linux-firmware'
