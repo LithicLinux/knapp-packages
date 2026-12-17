@@ -39,6 +39,20 @@ build_package()
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
 }
 
+# Overwriting the lib.sh install_package
+
+install_package()
+{
+	cd "$TARGET" || exit 1
+	if ! DESTDIR="$DESTDIR" make install; then
+		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
+		reset_logs
+		exit 1
+	fi
+
+	ln -sf pkgconf $PREFIX/bin/pkg-config || exit 1
+}
+
 case "$1" in
 	'fetch_sources'|'prepare_build'|'build_package'|'install_package')
 		"$1"
