@@ -74,7 +74,7 @@ build_package()
 install_package()
 {
 	cd "$TARGET" || exit 1
-	mkdir -p "$DESTDIR$PREFIX/bin/ln" || exit 1
+	mkdir -p "$DESTDIR$PREFIX/bin" || exit 1
 	if ! install -m 755 src/ln "$DESTDIR$PREFIX/bin/ln"; then
 		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
 		reset_logs
