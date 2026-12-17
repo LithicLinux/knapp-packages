@@ -1,6 +1,6 @@
 # info.sh
 
-PACKAGE_NAME='base/shadow-utils'
+PACKAGE_NAME='system/shadow-utils'
 DESCRIPTION='The shadow-utils package includes the necessary programs for converting UNIX password files to the shadow password format, plus programs for managing user and group accounts.'
 
 TARGET='shadow-utils'
