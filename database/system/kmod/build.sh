@@ -6,6 +6,13 @@ build_package()
 	set -- --prefix="$PREFIX" -Dmanpages=false -Ddocs=false -Dlogging=false -Ddebug-messages=false -Dopenssl=disabled -Dzstd=disabled -Dxz=disabled -Dzlib=disabled -Dbuild-tests=false -Dtools=true
 
 	if ! mkdir -p "$BUILD_LOGS"; then
+		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
+		exit 1
+	fi
+
+	reset_logs
+
+	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
 			'manpages')
 				set -- "$@" -Dmanpages=true
@@ -43,18 +50,11 @@ build_package()
 				exit 1
 				;;
 		esac
-		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
-		exit 1
-	fi
-
-	reset_logs
-
-	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		printf '%s ' "$attribute" >> "$BUILD_LOGS/build_attributes"
 	done
 
 	cd "$TARGET" || exit 1
-	meson setup build "$@" || exit 1
+	CC="$CC" CFLAGS="$CFLAGS" meson setup build "$@" || exit 1
 	cd build || exit 1
 	ninja "-j$JOBS" || exit 1
 
