@@ -8,7 +8,7 @@ VERSION='4.10'
 SOURCES="
 https://ftpmirror.gnu.org/sed/sed-${VERSION}.tar.xz
 https://mirrors.kernel.org/gnu/sed/sed-${VERSION}.tar.xz
-https://https://mirrors.tuna.tsinghua.edu.cn/gnu/sed/sed-${VERSION}.tar.xz
+https://mirrors.tuna.tsinghua.edu.cn/gnu/sed/sed-${VERSION}.tar.xz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
