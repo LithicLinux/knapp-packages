@@ -1,7 +1,7 @@
 # info.sh
 
 PACKAGE_NAME='build/make'
-DESCRIPTION='GNU Make GNU Make is a tool which controls the generation of executables and other non-source files of a program from the program source files.'
+DESCRIPTION='GNU Make is a tool which controls the generation of executables and other non-source files of a program from the program source files.'
 
 TARGET='make'
 VERSION='4.4'

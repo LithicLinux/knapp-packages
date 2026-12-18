@@ -30,7 +30,7 @@ build_package()
 				set -- "$@" --enable-year2038
 				;;
 			'silent-rules')
-				set -- "$@" --silent-rules
+				set -- "$@" --enable-silent-rules
 				;;
 			'load')
 				set -- "$@" --enable-load
