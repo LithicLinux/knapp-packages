@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-rpath --disable-nls --disable-perl-xs --enable-xs-perl-libintl --disable-using-c-texi2any --disable-perl-api-texi-build --disable-year2038
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-rpath --disable-nls --disable-perl-xs --disable-xs-perl-libintl --disable-using-c-texi2any --disable-perl-api-texi-build --disable-year2038
 	
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -33,7 +33,7 @@ build_package()
 				set -- "$@" --enable-using-c-texi2any
 				;;
 			'perl-api-texi-build')
-				set -- "$@"--enable-perl-api-texi-build
+				set -- "$@" --enable-perl-api-texi-build
 				;;
 			'year2038')
 				set -- "$@" --enable-year2038

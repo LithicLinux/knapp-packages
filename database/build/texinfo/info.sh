@@ -3,7 +3,7 @@
 PACKAGE_NAME='build/texinfo'
 DESCRIPTION='Texinfo is a typesetting syntax used for generating documentation in both on-line and printed form (creating filetypes as dvi, html, pdf, etc., and a specific hypertext format, Info) with a single source file.'
 
-TARGET='automake'
+TARGET='texinfo'
 VERSION='7.3'
 SOURCES="
 https://ftpmirror.gnu.org/texinfo/texinfo-${VERSION}.tar.xz
