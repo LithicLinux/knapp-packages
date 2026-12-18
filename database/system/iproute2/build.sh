@@ -3,22 +3,9 @@
 
 build_package()
 {
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --color=never
+	set -- --prefix "$PREFIX" --color never
 
 	if ! mkdir -p "$BUILD_LOGS"; then
-		case "$attribute" in
-			'color-auto')
-				set -- "$@" --color=auto
-				;;
-			'color-always')
-				set -- "$@" --color=always
-				;;
-			*)
-				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
-				reset_logs
-				exit 1
-				;;
-		esac
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
 		exit 1
 	fi
@@ -26,11 +13,24 @@ build_package()
 	reset_logs
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
+		case "$attribute" in
+			'color-auto')
+				set -- "$@" --color auto
+				;;
+			'color-always')
+				set -- "$@" --color always
+				;;
+			*)
+				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
+				reset_logs
+				exit 1
+				;;
+		esac
 		printf '%s ' "$attribute" >> "$BUILD_LOGS/build_attributes"
 	done
 
 	cd "$TARGET" || exit 1
-	./configure "$@" || exit 1
+	CC="$CC" CFLAGS="$CFLAGS" ./configure "$@" || exit 1
 	make "-j$JOBS" || exit 1
 
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
