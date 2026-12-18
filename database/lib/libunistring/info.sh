@@ -12,4 +12,4 @@ https://mirrors.tuna.tsinghua.edu.cn/gnu/libunistring/libunistring-${VERSION}.ta
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='silent-rules largefile rpath namespacing year2038 relocatable'
+BUILD_ATTRIBUTES='silent-rules largefile rpath namespacing year2038 no-relocatable'

@@ -29,6 +29,9 @@ build_package()
 			'year2038')
 				set -- "$@" --enable-year2038
 				;;
+			'no-relocatable')
+				set -- "$@" --disable-relocatable
+				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
 				reset_logs
