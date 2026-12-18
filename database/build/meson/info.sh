@@ -10,4 +10,4 @@ https://github.com/mesonbuild/meson/releases/download/${VERSION}/meson-${VERSION
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='silent-rules largefile year2038 rpath yacc asserts relocatable nls'
+BUILD_ATTRIBUTES='none'
