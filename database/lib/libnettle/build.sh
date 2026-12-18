@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS -fPIC" --disable-assembler --disable-static --enable-shared --enable-pic --disable-gcov --disable-documentation --disable-fat --disable-arm-neon --disable-x86-aesni --disable-x86-sha-ni --enable-mini-gmp --disable-ld-version-script --enable-openssl
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS -fPIC" --disable-assembler --disable-static --enable-shared --enable-pic --disable-gcov --disable-documentation --disable-fat --disable-arm-neon --disable-x86-aesni --disable-x86-sha-ni --enable-mini-gmp --disable-ld-version-script --enable-openssl --disable-arm64-crypto --disable-x86-pclmul --disable-power-crypto-ext --disable-power-altivec --disable-power9 --disable-s390x-vf --disable-s390x-msa --disable-extra-asserts
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -62,13 +62,19 @@ build_package()
 			'extra-asserts')
 				set -- "$@" --enable-extra-asserts
 				;;
-			'mini-gmp')
-				set -- "$@" --enable-mini-gmp
+			'no-mini-gmp')
+				set -- "$@" --disable-mini-gmp
 				;;
 			'ld-version-script')
 				set -- "$@" --enable-ld-version-script
 				;;
-			'disable-openssl')
+			'no-shared')
+				set -- "$@" --disable-shared
+				;;
+			'no-pic')
+				set -- "$@" --disable-pic
+				;;
+			'no-openssl')
 				set -- "$@" --disable-openssl
 				;;
 			*)
