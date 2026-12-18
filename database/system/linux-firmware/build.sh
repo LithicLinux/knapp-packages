@@ -4,13 +4,6 @@
 build_package()
 {	
 	if ! mkdir -p "$BUILD_LOGS"; then
-		case "$attribute" in
-			*)
-				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
-				reset_logs
-				exit 1
-				;;
-		esac
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
 		exit 1
 	fi
@@ -18,6 +11,13 @@ build_package()
 	reset_logs
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
+		case "$attribute" in
+			*)
+				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
+				reset_logs
+				exit 1
+				;;
+		esac
 		printf '%s ' "$attribute" >> "$BUILD_LOGS/build_attributes"
 	done
 
@@ -29,9 +29,9 @@ build_package()
 install_package()
 {
 	cd "$TARGET" || exit 1
-	mkdir -p /usr/lib/firmware || exit 1
+	mkdir -p "$DESTDIR/usr/lib/firmware" || exit 1
 
-	if ! cp -a * /usr/lib/firmware; then
+	if ! cp -a * "$DESTDIR/usr/lib/firmware"; then
 		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
 		reset_logs
 		exit 1

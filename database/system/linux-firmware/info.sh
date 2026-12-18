@@ -6,7 +6,7 @@ DESCRIPTION='linux-firmware is a collection of firmware files that Linux drivers
 TARGET='linux-firmware'
 VERSION='20261124'
 SOURCES="
-https://gitlab.com/kernel-firmware/linux-firmware/-/archive/20261124/linux-firmware-${VERSION}.tar.gz
+https://gitlab.com/kernel-firmware/linux-firmware/-/archive/${VERSION}/linux-firmware-${VERSION}.tar.gz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
