@@ -53,6 +53,9 @@ build_package()
 			'trust-module')
 				set -- "$@" --enable-trust-module
 				;;
+			'systemd')
+				set -- "$@" --with-systemd
+				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
 				reset_logs

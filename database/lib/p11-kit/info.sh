@@ -10,4 +10,4 @@ https://github.com/p11-glue/p11-kit/releases/download/${VERSION}/p11-kit-${VERSI
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='silent-rules nls rpath env-override-paths strict doc doc-html doc-pdf coverage libtasn1 libffi bash-completion no-trust-module'
+BUILD_ATTRIBUTES='silent-rules nls rpath env-override-paths strict doc doc-html doc-pdf coverage libtasn1 libffi bash-completion trust-module systemd'
