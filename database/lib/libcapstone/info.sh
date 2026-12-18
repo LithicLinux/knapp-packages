@@ -10,4 +10,4 @@ https://github.com/capstone-engine/capstone/releases/download/${VERSION}-Alpha10
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='shared static debug sh reduce-x86-instructions asan'
+BUILD_ATTRIBUTES='shared no-static debug sh reduce-x86-instructions asan'

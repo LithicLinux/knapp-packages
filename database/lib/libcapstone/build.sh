@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- -DCMAKE_INSTALL_PREFIX="$PREFIX" -DCAPSTONE_BUILD_SHARED_LIBS=OFF -DCAPSTONE_BUILD_STATIC_LIBS=OFF -DCAPSTONE_DEBUG=OFF -DCMAKE_BUILD_TYPE=Release -DCAPSTONE_SH_SUPPORT=OFF -DCAPSTONE_X86_REDUCE=OFF -DCAPSTONE_X86_SUPPORT=ON -DENABLE_ASAN=OFF
+	set -- -DCMAKE_INSTALL_PREFIX="$PREFIX" -DCAPSTONE_BUILD_SHARED_LIBS=OFF -DCAPSTONE_BUILD_STATIC_LIBS=ON -DCAPSTONE_DEBUG=OFF -DCMAKE_BUILD_TYPE=Release -DCAPSTONE_SH_SUPPORT=OFF -DCAPSTONE_X86_REDUCE=OFF -DCAPSTONE_X86_SUPPORT=ON -DENABLE_ASAN=OFF
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -17,8 +17,8 @@ build_package()
 			'shared')
 				set -- "$@" -DCAPSTONE_BUILD_SHARED_LIBS=ON
 				;;
-			'static')
-				set -- "$@" -DCAPSTONE_BUILD_STATIC_LIBS=ON
+			'no-static')
+				set -- "$@" -DCAPSTONE_BUILD_STATIC_LIBS=OFF
 				;;
 			'debug')
 				set -- "$@" -DCAPSTONE_DEBUG=ON -DCMAKE_BUILD_TYPE=Debug
@@ -29,8 +29,8 @@ build_package()
 			'reduce-x86-instructions')
 				set -- "$@" -DCAPSTONE_X86_REDUCE=ON
 				;;
-			'asan') # tbh i don't even know i would put this attribute
-				set -- "$@" -DENABLE_ASAN=OFF
+			'asan')
+				set -- "$@" -DENABLE_ASAN=ON
 				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
