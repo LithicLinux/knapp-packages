@@ -1,13 +1,12 @@
 # info.sh
 
 PACKAGE_NAME='lib/gnutls'
-DESCRIPTION='The libevent API provides a mechanism to execute a callback function when a specific event occurs on a file descriptor or after a timeout has been reached. Furthermore, libevent also support callbacks due to signals or regular timeouts. '
+DESCRIPTION='GnuTLS (GNU Transport Layer Security Library), is a free software implementation of the TLS, SSL and DTLS protocols. It offers an application programming interface (API) for applications to enable secure communication over the network transport layer, as well as interfaces to access X.509, PKCS #12, OpenPGP and other structures.'
 
 TARGET='gnutls'
-VERSION='3.7'
+VERSION='3.7.11'
 SOURCES="
-https://www.gnupg.org/ftp/gcrypt/gnutls/v${VERSION}/gnutls-${VERSION}.11.tar.xz
-https://mirrors.kernel.org/gnu/gnutls/guile-gnutls-3.7.11.tar.gz
+https://www.gnupg.org/ftp/gcrypt/gnutls/v3.7/gnutls-${VERSION}.tar.xz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"

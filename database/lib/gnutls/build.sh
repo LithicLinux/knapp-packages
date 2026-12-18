@@ -137,6 +137,9 @@ build_package()
 			'openssl-compatibility')
 				set -- "$@" --enable-openssl-compatibility
 				;;
+			'sha1-support')
+				set -- "$@" --enable-sha1-support
+				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
 				reset_logs
