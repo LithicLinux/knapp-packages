@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-largefile --disable-year2038 --disable-rpath --disable-yacc --disable-nls --disable-asserts --disable-relocatable
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-largefile --disable-year2038 --disable-rpath --disable-yacc --disable-nls --disable-assert --disable-relocatable
 	
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -29,8 +29,8 @@ build_package()
 			'yacc')
 				set -- "$@" --enable-yacc
 				;;
-			'asserts')
-				set -- "$@" --enable-assets
+			'assert')
+				set -- "$@" --enable-assert
 				;;
 			'relocatable')
 				set -- "$@" --enable-relocatable
