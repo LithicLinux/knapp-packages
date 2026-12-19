@@ -3,7 +3,7 @@
 
 build_package()
 {
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --verbose
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --verbose -Dman1dir="$PREFIX/share/man/man1" -Dman3dir="$PREFIX/share/man/man3"
 	
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -16,6 +16,9 @@ build_package()
 		case "$attribute" in
 			'quiet')
 				set -- "$@" --quiet
+				;;
+			'no-man-pages')
+				set -- "$@" -Dman1dir=none -Dman3dir=none
 				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"

@@ -10,4 +10,4 @@ https://www.cpan.org/src/5.0/perl-${VERSION}.tar.gz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='quiet'
+BUILD_ATTRIBUTES='quiet no-man-pages' 
