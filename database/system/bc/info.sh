@@ -1,6 +1,6 @@
 # info.sh
 
-PACKAGE_NAME='terminal/bc'
+PACKAGE_NAME='system/bc'
 DESCRIPTION='An implementation of the POSIX bc calculator with GNU extensions and dc.'
 
 TARGET='bc'
